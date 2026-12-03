@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block style %}
+    body {
+      margin: 0;
+      padding: 40px;
+      background: #000;
+      color: #fff;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 { margin-bottom: 30px; font-weight: normal; }
+    .gallery-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1280px;
+    }
+    .gallery-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: #111;
+      padding: 20px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .gallery-card:hover { background: #222; }
+    .gallery-card img {
+      width: 100%;
+      height: auto;
+      max-width: 512px;
+      margin-bottom: 15px;
+    }
+    .gallery-card h2 { font-size: 1.1em; margin: 0; font-weight: bold; }
+    .gallery-card small { display: block; margin-top: 6px; color: #aaa; font-size: 0.65em; }
+{% endblock %}
+{% block body %}
+  <h1>{{ gallery.title }}</h1>
+  <p>{{ gallery.intro }}</p>
+  <div class="gallery-list">
+{% for album in albums %}
+    <a class="gallery-card" href="{{ album.name }}/index.html">
+      <img src="{{ album.name }}/tn.jpg" alt="{{ album.title }}" loading="lazy">
+      <h2>{{ album.title }}</h2>
+      <small>{{ album.count }} images</small>
+    </a>
+{% endfor %}
+  </div>
+  <a href="{{ root }}index.html" class="back">← Back to Home</a>
+{% endblock %}

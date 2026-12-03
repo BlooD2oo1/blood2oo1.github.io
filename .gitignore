@@ -1,3 +1,5 @@
 https_server*
 .vs
 *.user
+.build/
+__pycache__/

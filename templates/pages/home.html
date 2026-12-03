@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block style %}
+    :root {
+      --bg: #000; --card: #0f0f0f; --ink: #fff; --ink-dim: #cfcfcf; --hover: #1a1a1a; --border: #202020;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px; background: var(--bg); color: var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      display: grid; place-items: start center; min-height: 100vh;
+    }
+    .wrap { width: min(420px, 100%); display: grid; gap: 20px; }
+    h1 { margin: 0 0 6px 0; font-weight: 600; letter-spacing: .2px; }
+    .subtitle { margin: 0; color: var(--ink-dim); font-size: .98rem; }
+    .divider { height: 1px; background: #1b1b1b; border: none; margin: 10px 0 0 0; }
+
+    .btn {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      color: var(--ink); background: #111; border: 1px solid var(--border);
+      padding: 16px 20px; border-radius: 10px; font-size: 1.05rem;
+      transition: background .15s ease, transform .04s ease;
+    }
+    .btn:hover { background: var(--hover); }
+    .btn:active { transform: translateY(1px); }
+    .btn.disabled {
+      background: #222; color: #333; border: 1px solid #333;
+      cursor: not-allowed; pointer-events: none;
+    }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; display: grid; gap: 14px;
+    }
+    .card h2 { margin: 0; font-weight: 600; }
+    .card p { margin: 0; color: var(--ink-dim); line-height: 1.55; }
+    .actions { display: grid; gap: 12px; }
+{% endblock %}
+{% block body %}
+  <main class="wrap">
+    <header>
+      <h1>Welcome</h1>
+      <p class="subtitle">Explore my work and the Kaleo fractal renderer.</p>
+      <hr class="divider">
+    </header>
+
+    <a class="btn" href="{{ root }}blood2oo1/index.html" title="About Me">About Me</a>
+
+    <section class="card">
+      <h2>Kaleo - Fractal Renderer toy</h2>
+      <p>Create, animate, and render kaleidoscopic fractals. Read the docs to get started, or jump straight into the gallery.</p>
+      <div class="actions">
+        <a class="btn" href="{{ root }}fractals/gallery/index.html" title="Kaleidoscopic Fractals Gallery">Gallery</a>
+        <a class="btn" href="{{ root }}fractals/help/index.html" title="Kaleo Help / Docs">Help / Docs</a>
+        <a class="btn disabled" href="javascript:void(0)">Download</a>
+      </div>
+    </section>
+  </main>
+{% endblock %}

@@ -1,0 +1,46 @@
+# Site build configuration, read by build.py.
+# Paths are relative to the repository root.
+
+[site]
+hits_link  = "https://hits.sh/blood2oo1.github.io/"
+hits_badge = "https://hits.sh/blood2oo1.github.io.svg?color=308b8b"
+
+# --- Plain pages: one template -> one HTML file --------------------------
+
+[pages.home]
+template = "pages/home.html"
+output   = "index.html"
+title    = "Home - Tamas Melykuti"
+hits     = true
+
+[pages.about]
+template = "pages/about.html"
+output   = "blood2oo1/index.html"
+title    = "About Me - Tamás Mélykuti"
+hits     = true
+
+# --- Image galleries: source folder of albums -> gallery pages -------------
+# Every subfolder of `source` is one album (newest = highest name first).
+# An album folder may contain an optional album.toml with `title` and/or
+# `description` to override the defaults below.
+
+[galleries.fractals]
+source            = "content/fractals"
+output            = "fractals/gallery"
+title             = "Kaleidoscopic Fractal Albums"
+intro             = "All images below were rendered with my fractal path tracer program, which will be publicly available soon."
+album_description = "Kaleidoscopic IFS Fractals"
+hits              = true
+jpg_quality       = 80      # full-size JPG and thumbnails
+max_width         = 0       # 0 = keep the original size for the full-size JPG
+thumb_width       = 1280    # thumbnails shown on the album page
+cover_size        = 512     # album cover collage (tn.jpg)
+cover_quality     = 85
+
+# --- Copies: mirror a folder from outside the repo -------------------------
+# The output folder becomes an exact copy of the source (files missing from
+# the source are deleted). A missing source is skipped with a warning.
+
+[copies.kaleo_help]
+source = "D:/Projects/Code/Kaleo2/Kaleo2/Bin/Help"
+output = "fractals/help"
