@@ -1,4 +1,4 @@
-/* Kaleo2 help style ("Graphite"). md2html.py builds the pages, the sidebar and the <section> boxes. */
+/* Help style ("Graphite"). md2html.py builds the pages, the sidebar and the <section> boxes. */
 :root {
     --sidebar-w: 270px;
     --radius: 8px;

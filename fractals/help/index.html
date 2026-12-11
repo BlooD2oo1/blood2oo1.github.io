@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kaleo2 Help</title>
+    <title>Kaleid8 Help</title>
     <link rel="stylesheet" type="text/css" href="template.css">
 </head>
 <body>
 <nav class="sidebar">
-<a class="brand" href="#">Kaleo2 <span>Help</span></a>
+<a class="brand" href="#">Kaleid8 <span>Help</span></a>
 <div class="nav-page">
 <a class="page-link" href="#introduction">Introduction</a>
 <ul>
-<li><a href="#about-kaleo2">About Kaleo2</a>
+<li><a href="#about-kaleid8">About Kaleid8</a>
 </li>
 <li><a href="#kaleidoscopic-ifs-fractals">Kaleidoscopic IFS Fractals</a>
 </li>
 <li><a href="#getting-started">Getting Started</a>
 </li>
-<li><a href="#how-a-kaleo-fractal-is-built">How a Kaleo Fractal Is Built</a>
+<li><a href="#how-the-fractal-is-built">How the Fractal Is Built</a>
 </li>
 <li><a href="#finding-a-fractal">Finding a Fractal</a>
 </li>
 <li><a href="#animation">Animation</a>
+</li>
+<li><a href="#demo-version">Demo Version</a>
 </li>
 <li><a href="#files-and-folders">Files and Folders</a>
 </li>
@@ -112,23 +114,23 @@
 <main>
 <div class="part">
 <h1 id="introduction">Introduction</h1>
-<p><img alt="Kaleo2" src="./images/tn01.png" /></p>
+<p><img alt="Kaleid8" src="./images/tn01.png" /></p>
 <blockquote>
 <p><em>I believe that scientific knowledge has fractal properties; that no matter how much we learn, whatever is left, however small it may seem, is just as infinitely complex as the whole was to start with. That, I think, is the secret of the Universe.</em></p>
-</blockquote>
 <p>-- Isaac Asimov</p>
+</blockquote>
 
 <section>
-<h2 id="about-kaleo2">About Kaleo2</h2>
-<p>Kaleo2 is a fractal rendering toy with two main goals:</p>
+<h2 id="about-kaleid8">About Kaleid8</h2>
+<p><strong>Kaleid8 - Kaleidoscopic Fractal Renderer</strong> is a fractal rendering toy with two main goals:</p>
 <ul>
 <li>It lets you explore a small but diverse family of fractals: the kaleidoscopic iterated function system (KIFS) fractals.</li>
 <li>It renders high-quality, photorealistic images and animations of these fractals with its built-in path tracer.</li>
 </ul>
 <p>I made this program because there are very few fractal images on the internet that were rendered with a modern, photorealistic renderer, and standard 3D programs do not really support these exotic objects either. I have tried to keep it simple and to cut the settings down to the essentials, so that you can render a unique 4K wallpaper as quickly as possible.</p>
 <p>One warning: you cannot design these fractals. I am sorry. After years of using this program I still cannot tell you which setting produces which shape. I can only tell you which slider I moved last. <a href="#finding-a-fractal">Finding a Fractal</a> describes what I do instead.</p>
-<p>About AI: I suppose this has to be mentioned these days. Kaleo2 is a roughly ten-year-old hobby project: it rests for months or years, then I take it out and tinker with it for a while. Apart from a few bug fixes, AI was used for almost none of it. <em>(Not quite: I helped rather a lot with this help. — the AI editor)</em></p>
-<p>Third-party software: Kaleo2 uses Dear ImGui, FreeType, DirectXTex, LodePNG and the stb libraries, and the Roboto and Font Awesome Free fonts. Portions of this software are copyright © 2023 The FreeType Project (www.freetype.org). All rights reserved. The copyright notices and full license texts are in <code>ThirdPartyLicenses.txt</code> in the installation folder, also opened by the link in the About window.</p>
+<p>About AI: I suppose this has to be mentioned these days. Kaleid8 is a roughly ten-year-old hobby project: it rests for months or years, then I take it out and tinker with it for a while. Apart from a few bug fixes, AI was used for almost none of it. <em>(Not quite: guess who edited this page. — the AI editor)</em></p>
+<p>Third-party software: Kaleid8 uses Dear ImGui, FreeType, DirectXTex, LodePNG and the stb libraries, and the Roboto and Font Awesome Free fonts. Portions of this software are copyright © 2023 The FreeType Project (www.freetype.org). All rights reserved. The copyright notices and full license texts are in <code>ThirdPartyLicenses.txt</code> in the installation folder, also opened by the link in the About window.</p>
 
 </section>
 <section>
@@ -140,7 +142,7 @@
 <section>
 <h2 id="getting-started">Getting Started</h2>
 <ol>
-<li>At the first start, a short tutorial shows how to move the camera (<strong>Help &gt; Tutorial</strong> starts it again). After it, and whenever the program starts, the <strong>Examples</strong> window opens with example projects (for example the Menger sponge and the Sierpiński pyramid). They are grouped into categories on the left side of the window; the <strong>Animation</strong> category has animated projects. Click one to load it, or close the window to keep the default project. You can open it again with <strong>Help &gt; View Examples</strong>.</li>
+<li>When the program starts, it offers a short tutorial (turn this off with <strong>Show at startup</strong>; <strong>Help &gt; Tutorial</strong> starts it any time). After it, the <strong>Examples</strong> window opens with example projects (for example the Menger sponge and the Sierpiński pyramid). They are grouped into categories on the left side of the window; the <strong>Animation</strong> category has animated projects. Click one to load it, or close the window to keep the default project. You can open it again with <strong>Help &gt; View Examples</strong>.</li>
 <li>Move the camera in the <a href="#viewport">viewport</a>: drag with the left mouse button to orbit, use the mouse wheel to move closer, and double-click the fractal to aim at that point.</li>
 <li>Select a node in the <a href="#scene-tree-window">Scene Tree</a> and change its settings in the <a href="#properties-window">Properties window</a>. The viewport restarts its refinement after every change, so you see the result right away.</li>
 <li>Set the resolution and the sample count of the final image in the <a href="#render-setup-node">Render Setup</a> node.</li>
@@ -151,7 +153,7 @@
 
 </section>
 <section>
-<h2 id="how-a-kaleo-fractal-is-built">How a Kaleo Fractal Is Built</h2>
+<h2 id="how-the-fractal-is-built">How the Fractal Is Built</h2>
 <p>The shape is described by the <a href="#fractal-geometry-node">Fractal Geometry</a> node and its children: Pre Transform, Post Transform and Fold Plane 1–7. This help calls these children <strong>bones</strong>. Each bone holds a list of transforms (rotations and translations). For every point of space, the renderer repeats the following steps (one iteration) many times:</p>
 <ol>
 <li><strong>Folding:</strong> each active <strong>fold plane</strong> mirrors the point to the side its normal points to. A point that is already on that side does not move. Fold Plane 1–7 start as the plane through the origin with its normal pointing along +Z, and the transforms under them rotate and move them. Only the first <em>Fold Plane Count</em> planes are used.</li>
@@ -185,6 +187,11 @@
 
 </section>
 <section>
+<h2 id="demo-version">Demo Version</h2>
+<p>The demo version renders images of up to 1920 x 1080 = 2 073 600 pixels (in any aspect ratio) and animations of up to 120 frames. Projects made with the full version are brought within these limits when they are opened.</p>
+
+</section>
+<section>
 <h2 id="files-and-folders">Files and Folders</h2>
 <table>
 <thead>
@@ -208,7 +215,7 @@
 </tr>
 </tbody>
 </table>
-<p>These folders are in <code>Documents\BlooD2oo1\Kaleo2\</code>. In the portable version (when a <code>portable.txt</code> file is next to the program) they are next to the program instead. The example projects (Examples), the default project (<code>AppData\default.fproj</code>) and this help are always next to the program.</p>
+<p>These folders are in <code>Documents\BlooD2oo1\Kaleid8\</code>. In the portable version (when a <code>portable.txt</code> file is next to the program) they are next to the program instead. The example projects (Examples), the default project (<code>AppData\default.fproj</code>) and this help are always next to the program.</p>
 <ul>
 <li><strong>Project files</strong> (<code>.fproj</code>) contain the whole scene, including the animation and the render settings. Open them with <strong>File &gt; Open</strong>, or drag them onto the window.</li>
 <li><strong>Rendered PNG files</strong> contain their project, so <strong>File &gt; Open from PNG</strong> (or dragging the PNG onto the window) restores the exact scene of an image.</li>
@@ -297,7 +304,7 @@
 
 <section>
 <h2 id="user-interface">User Interface</h2>
-<p><a href="./images/ui_overview.png"><img alt="The Kaleo2 window" src="./images/ui_overview.png" /></a></p>
+<p><a href="./images/ui_overview.png"><img alt="The Kaleid8 window" src="./images/ui_overview.png" /></a></p>
 <p>The heart of the user interface is the <strong>Scene Tree</strong>. Its nodes hold the settings of the render, the camera, the lights, and the shape and color of the fractal. Select a node in the Scene Tree to see and change its settings in the <strong>Properties</strong> window. Every change shows up in the <strong>viewport</strong> right away. Most settings are also curves: the <strong>Curves</strong> window lists all of them, and the <strong>Timeline</strong> shows and animates the selected ones.</p>
 <p>You can move, rotate and zoom the camera in the viewport, and you can insert camera keys there as well.</p>
 <p>To render an image, set the resolution and the sample count in the <a href="#render-setup-node">Render Setup</a> node of the Scene Tree, then click <strong>Render Current Frame</strong> in the <a href="#render-panel">Render panel</a>.</p>
@@ -312,12 +319,13 @@
 <li><strong>New (Ctrl+N):</strong> starts a new project from the default project.</li>
 <li><strong>Open Recent:</strong> the recently opened project files.</li>
 <li><strong>Open... (Ctrl+O):</strong> opens a project file (<code>.fproj</code>).</li>
-<li><strong>Open from PNG...:</strong> opens the project embedded in an image rendered by Kaleo2.</li>
+<li><strong>Open from PNG...:</strong> opens the project embedded in an image rendered by Kaleid8.</li>
 <li><strong>Save (Ctrl+S):</strong> saves the project into its current file (asks for a file name the first time).</li>
 <li><strong>Save As... (Ctrl+Shift+S):</strong> saves the project under a new name.</li>
 <li><strong>Quit:</strong> closes the program.</li>
 </ul>
 <p>You can also open a project or a rendered PNG by dragging it onto the window. Opening a project is an undo step too, so <strong>Undo</strong> brings back the previous scene.</p>
+<p>If the project has unsaved changes, the program asks whether to save them before it opens another project, an example or a tutorial, starts a new project, or quits.</p>
 <h3 id="edit-menu">Edit Menu</h3>
 <ul>
 <li><strong>Undo (Ctrl+Z)</strong> and <strong>Redo (Ctrl+Y or Ctrl+Shift+Z)</strong> step through the <a href="#history-window">History</a>.</li>
@@ -328,10 +336,10 @@
 <li><strong>Basic Layout:</strong> Scene Tree, Properties and Timeline side by side on the left, History and Curves on the right.</li>
 <li><strong>Animation Layout:</strong> Scene Tree and Properties on the left, History on the right, a wide Timeline and the Curves window at the bottom.</li>
 <li><strong>Hide Panels (Tab):</strong> hides every panel, so the viewport has the whole window. Choose it again (or press Tab) to bring the panels back where they were.</li>
-<li><strong>Theme:</strong> the colors of the program. <strong>Kaleo Dark</strong> is the default; <strong>Abyss</strong> is pure black, <strong>Neon</strong>, <strong>Phosphor</strong>, <strong>Ember</strong>, <strong>Nightshade</strong> and <strong>Fjord</strong> are dark themes with their own accent colors, <strong>Graphite</strong> is a mid gray, and <strong>Paper</strong> and <strong>Sand</strong> are bright, with a white viewport background. The theme only changes the program's colors, never the rendered images. It is saved with the settings.</li>
+<li><strong>Theme:</strong> the colors of the program.</li>
 </ul>
 <h3 id="ui-scale">UI Scale</h3>
-<p>The combo box on the right end of the menu bar sets the size of the user interface (100%, 125%, 160%, 200%).</p>
+<p>The combo box on the right end of the menu bar sets the size of the user interface (100%, 125%, 160%, 200%; the default is 125%).</p>
 <h3 id="options-menu">Options Menu</h3>
 <p><img alt="Options menu" src="./images/ui_menu_options.png" /></p>
 <p>The settings of the program. They are not stored in the project. The settings of the rendered images are in the <a href="#render-setup-node">Render Setup</a> node.</p>
@@ -359,7 +367,7 @@
 <p><img alt="Help menu" src="./images/ui_menu_help.png" /></p>
 <ul>
 <li><strong>View Help (F1):</strong> opens this help in your web browser.</li>
-<li><strong>Tutorial:</strong> short interactive tours, one per topic (<strong>Camera</strong>, <strong>Shape</strong>). Each runs on its own project; while it runs, only the parts of the window it talks about can be used. At the end of a topic you can go on with the next one. Leave it with <strong>Esc</strong> or <strong>Exit tutorial</strong>. The tutorial project stays open with your changes, so you can keep working on it or save it (it has no file yet, so Save asks for one). Starting the tutorial closes the project that was open, like File &gt; New, and clears the History. It starts by itself at the first start of the program.</li>
+<li><strong>Tutorial:</strong> short interactive tours, one per topic (<strong>Camera</strong>, <strong>Shape</strong>, <strong>Color</strong>, <strong>Light and Look</strong>, <strong>Animation</strong>). Each runs on its own project; while it runs, only the parts of the window it talks about can be used. At the end of a topic you can go on with the next one. Leave it with <strong>Esc</strong> or <strong>Exit tutorial</strong>. The tutorial project stays open with your changes, so you can keep working on it or save it (it has no file yet, so Save asks for one). Starting the tutorial closes the project that was open, like File &gt; New, and clears the History. The program offers it when it starts; <strong>Show at startup</strong> in that window turns this off.</li>
 <li><strong>View Examples:</strong> opens the Examples window. The examples are grouped into categories (<strong>Basic</strong>, <strong>Shapes</strong>, <strong>Advanced</strong> and <strong>Animation</strong>), listed on the left side of the window: click a category to see its examples, then click an example to load it. <strong>Show at startup</strong> controls whether the window opens when the program starts.</li>
 <li><strong>About:</strong> version, credits and the third-party licenses.</li>
 </ul>
@@ -374,6 +382,7 @@
 <ul>
 <li><strong>Key button</strong> (the diamond): inserts a camera key (Eye, LookAt, Up Direction, FOV, Focus Distance) at the current time of the Timeline, and switches the camera to Keyframed mode. The diamond is filled when the camera follows its keys: it is in Keyframed mode and has keys.</li>
 <li><strong>Camera mode:</strong> <em>Keyframed</em>: the camera follows its keys on the Timeline. <em>Free</em>: the camera ignores its keys, so you can move it freely. If the camera has keys and you move it in the viewport, the mode switches to Free automatically.</li>
+<li><strong>Mouse icon:</strong> hover over it to see the camera controls.</li>
 <li><strong>Visualize Fold Planes:</strong> see <a href="#visualize-fold-planes">below</a>.</li>
 </ul>
 <p>Renders use the current camera mode: <strong>Render Current Frame</strong> renders exactly what the viewport shows, and for a camera animation with <strong>Render Frame Range</strong>, switch the camera back to Keyframed first.</p>
@@ -431,9 +440,9 @@
 <ul>
 <li>A transform acts in the space that the transforms <em>after</em> it (lower in the list) put into the world. The gizmo shows the axes of that space, at the point the transform moves or turns around.</li>
 <li><strong>Translate:</strong> three arrows (X red, Y green, Z blue). The gray line shows where the point was before the move.</li>
-<li><strong>Rotate XYZ:</strong> three rings: Yaw (green) turns around Y, Pitch (red) around X, Roll (blue) around Z. Roll is applied first, then Pitch, then Yaw, so the inner rings turn with the outer ones. The thick arc and the spoke show the current angle, the thin spoke shows zero.</li>
-<li><strong>Rotate Axis</strong> and <strong>Rodrigues:</strong> the axis as an arrow, and a ring with the angle. The Rodrigues arrow is as long as the rotation vector.</li>
-<li><strong>Plane Dir XYZ / UV:</strong> the direction as an arrow with a ball on its tip. For UV, the two arcs show U (around Z) and V (the lift towards Z).</li>
+<li><strong>Rotate Euler:</strong> three rings: Yaw (green) turns around Y, Pitch (red) around X, Roll (blue) around Z. Roll is applied first, then Pitch, then Yaw, so the inner rings turn with the outer ones. The thick arc and the spoke show the current angle, the thin spoke shows zero.</li>
+<li><strong>Rotate Quaternion</strong> and <strong>Rotate Gibbs:</strong> the axis as an arrow, and a ring with the angle. The Rotate Gibbs arrow is as long as the rotation vector.</li>
+<li><strong>PlaneDirXYZ</strong> and <strong>PlaneDirUV:</strong> the direction as an arrow with a ball on its tip. For PlaneDirUV, the two arcs show U (around Z) and V (the lift towards Z).</li>
 <li>A faded arrow or ring has no effect on the plane: a move along the plane, or a turn around its normal.</li>
 <li>The arrow in the color of the plane is its normal (the side it mirrors to). A thin line connects it to the gizmo when the pivot is not on the plane.</li>
 <li>A fold plane on the screen is made of pieces of its mirror images. The gizmo sits on the selected piece, mirrored with it, or on the plane itself when no piece is selected.</li>
@@ -442,8 +451,8 @@
 <p><strong>Dragging the gizmo.</strong> The handle under the mouse lights up: drag it with the left button to change the value. Elsewhere in the viewport the left button turns the camera as usual.</p>
 <ul>
 <li><strong>Translate:</strong> drag an arrow to move along that axis, or the white pivot dot to move in the plane facing the camera.</li>
-<li><strong>Rings</strong> (Rotate XYZ, the angle of Rotate Axis and Rodrigues, U and V of Plane Dir UV): drag along the ring to turn it.</li>
-<li><strong>Arrows with a direction</strong> (the axis of Rotate Axis and Rodrigues, the Plane Dir arrow, the ball of the plane gizmo): grab the tip and drag. The direction turns the way the mouse moves, like a ball under the screen, by an angle in proportion to the distance. Back at the starting point, it is back where it was.</li>
+<li><strong>Rings</strong> (Rotate Euler, the angle of Rotate Quaternion and Rotate Gibbs, U and V of PlaneDirUV): drag along the ring to turn it.</li>
+<li><strong>Arrows with a direction</strong> (the axis of Rotate Quaternion and Rotate Gibbs, the PlaneDir arrow, the ball of the plane gizmo): grab the tip and drag. The direction turns the way the mouse moves, like a ball under the screen, by an angle in proportion to the distance. Back at the starting point, it is back where it was.</li>
 <li><strong>Plane gizmo:</strong> drag the arrow to move the plane along its normal, or drag the ball to tilt the plane around the clicked point (it turns like the other directions): that point stays where it is. Click elsewhere on the plane to move the hinge.</li>
 <li>Dragging an animated value moves its keys in the key band (the red band on the <a href="#timeline-window">Timeline</a>), or inserts a new key at the current time if there is none. If some values of a transform are animated, dragging also inserts keys into the values that had none, so the drag never changes the whole animation. A transform whose mixer channel has no weight cannot be dragged either.</li>
 <li>Each drag is one undo step. Esc or the right button during a drag puts the values back.</li>
@@ -454,21 +463,23 @@
 <section>
 <h2 id="render-panel">Render Panel</h2>
 <p><img alt="Render panel" src="./images/ui_render.png" /></p>
-<p>The panel in the top right corner of the viewport starts the final renders. They use the resolution and the sample count of the <a href="#render-setup-node">Render Setup</a> node.</p>
+<p>The toolbar in the top right corner of the viewport starts the final renders. They use the resolution and the sample count of the <a href="#render-setup-node">Render Setup</a> node.</p>
 <ul>
-<li><strong>Render Frame Range:</strong> renders every frame of the <em>Render Range</em> (set at the bottom of the <a href="#timeline-window">Timeline</a>) into an image sequence.</li>
-<li><strong>Render Current Frame:</strong> renders the image of the viewport at the current time.</li>
+<li><strong>Render Frame Range</strong> (the film icon): renders every frame of the <em>Render Range</em> (set at the bottom of the <a href="#timeline-window">Timeline</a>) into an image sequence.</li>
+<li><strong>Render Current Frame</strong> (the image icon): renders the image of the viewport at the current time.</li>
 <li><strong>Cancel:</strong> stops the running render (it replaces the two buttons above while rendering).</li>
-<li><strong>Save Screenshot:</strong> saves the current viewport image as it is, even during a render.</li>
+<li><strong>Save Screenshot</strong> (the camera icon): saves the current viewport image as it is, even during a render.</li>
+<li><strong>Viewport Zoom:</strong> how the image is scaled into the viewport, with the current scale in percent. It does not change the rendered images. <em>Fit</em>: as large as the viewport allows. <em>Fit (pixel-perfect)</em>: the largest whole scale that fits (2x, 3x...), so the pixels stay sharp; an image larger than the viewport is shrunk by a whole number. <em>1:1</em>: one image pixel is one screen pixel.</li>
+<li><strong>Progress bar:</strong> the samples of the current image, or the current frame while an image sequence is rendering.</li>
 </ul>
-<p>Below the buttons:</p>
+<p>Hover over the info icon at the end of the toolbar to see the details:</p>
 <ul>
-<li><strong>UI fps:</strong> the frame rate of the user interface.</li>
-<li><strong>Render fps:</strong> how many full passes (one sample for every pixel) the renderer completes per second. It turns orange when a pass needs more than one UI frame; lowering <em>UI Max FPS</em> in the Options menu leaves more GPU time for the fractal.</li>
 <li><strong>Samples:</strong> the progress of the current image.</li>
-<li><strong>Frames:</strong> the progress of an image sequence (only while rendering).</li>
+<li><strong>Frames</strong>, <strong>Elapsed</strong> and <strong>Remaining:</strong> the progress of the render, the time it has taken and the estimated time left (only while rendering).</li>
+<li><strong>UI:</strong> the frame rate of the user interface.</li>
+<li><strong>Render:</strong> how many full passes (one sample for every pixel) the renderer completes per second. It turns orange, together with the icon, when a pass needs more than one UI frame; lowering <em>UI Max FPS</em> in the Options menu leaves more GPU time for the fractal.</li>
 </ul>
-<p>While a final render runs, the other windows are hidden and the viewport shows the image being rendered.</p>
+<p>The toolbar is hidden during the tutorial. While a final render runs, the other windows are hidden and the viewport shows the image being rendered.</p>
 <p>Every image is saved into the <strong>Renders</strong> folder as an 8-bit RGB PNG file, with a name made from the date and time. An image sequence gets its own subfolder (<code>seq_&lt;date&gt;</code>) with numbered frames. The project is embedded in every PNG, so <strong>File &gt; Open from PNG</strong>, or dragging the PNG onto the window, restores the scene of the image. If <em>Save Project File With Renders</em> is enabled in the Options menu, a project file with the same name is also saved into the Projects folder.</p>
 
 </section>
@@ -523,17 +534,17 @@
 <p>The settings of the selected nodes, one panel per node. The panels and the sections inside them can be collapsed by clicking their headers. The settings are described in the <a href="#node-reference">Node Reference</a>.</p>
 <ul>
 <li><strong>Changing a value:</strong> drag the field left or right, or double-click or Ctrl+click it and type a value.</li>
-<li><strong>Settings with a curve</strong> (animatable settings) have a diamond on the right. Click it to insert a key at the current time of the Timeline; a filled diamond means the setting is animated. Animated values can be edited too: the edit moves the keys in the key band (the red band on the Timeline) so the curve takes the new value at the current time. The field is bright teal when there is a key in the band; when it is dark teal, the edit inserts a new key at the current time. The width of the band is the <strong>Key Band</strong> setting in the <a href="#options-menu">Options menu</a>.</li>
+<li><strong>Settings with a curve</strong> (animatable settings) have a diamond on the right. Click it to insert a key at the current time of the Timeline; a filled diamond means the setting is animated. Animated values can be edited too: the edit moves the keys in the key band (the red band on the Timeline) so the curve takes the new value at the current time. The field of an animated value is tinted: brightly when there is a key in the band, faintly when there is none, so the edit inserts a new key at the current time (teal in the Dark theme). The width of the band is the <strong>Key Band</strong> setting in the <a href="#options-menu">Options menu</a>.</li>
 <li><strong>Clicking the label</strong> of an animatable setting selects its curve on the Timeline; Ctrl+click adds it to the selection.</li>
 <li>Some settings recompile the shaders when they change (for example <em>Fold Plane Count</em>). This takes a moment.</li>
 </ul>
-<p><strong>Color curves.</strong> The <em>Tone Curve</em> of the Camera Setup node and the <em>Ambient Color Multiplier</em> of the Light Setup node are edited with a small curve editor in the panel, with separate red, green and blue curves. The Tone Curve has a fourth curve as well: the saturation as a function of the brightness. It works like the Timeline: drag the keys and the tangent knobs, double-click on a curve to add a key, and press Delete to remove the selected keys.</p>
+<p><strong>Color curves.</strong> The <em>Tone Curve</em> of the Camera Setup node and the <em>Ambient Color Multiplier</em> of the Light Setup node are edited with a small curve editor in the panel, with separate red, green and blue curves. The Tone Curve has a fourth curve as well: the saturation as a function of the brightness. It works like the Timeline: drag the keys and the tangent knobs, double-click on a curve to add a key, and press Delete to remove the selected keys. Ctrl + mouse wheel zooms. Right-click for <em>Reset View</em>, and for the Tone Curve also <em>Save...</em> and <em>Load...</em>, which keep the curves in a file.</p>
 
 </section>
 <section>
 <h2 id="timeline-window">Timeline Window</h2>
 <p><img alt="Timeline" src="./images/ui_timeline.png" /></p>
-<p>The Timeline shows the selected curves (select them in the <a href="#curves-window">Curves window</a>, by clicking a setting label in the Properties window, or by selecting nodes in the Scene Tree). The horizontal axis shows the frames of the animation (the "time" of the curves is measured in frames). The thick orange-yellow vertical line is the current frame: drag it with the left mouse button to move through the animation, and the viewport shows that frame. While dragging, the frame number is shown next to the line; it can be a fraction of a frame unless you hold Shift. If the <a href="#time-warp-node">Time Warp</a> node changes the timing, a thin red line shows the warped frame that is actually rendered. The transparent red band around the warped frame is the key band: editing an animated value in the Properties window or with a gizmo moves the keys inside it, or inserts a new key there if there is none (its width is the <strong>Key Band</strong> option). The keys inside the band are drawn larger, in orange. The curve of the Time Warp node itself is edited at the current frame, not at the warped one: its key band is the transparent yellow band around the current frame. Without a time warp the two bands lie on top of each other.</p>
+<p>The Timeline shows the selected curves (select them in the <a href="#curves-window">Curves window</a>, by clicking a setting label in the Properties window, or by selecting nodes in the Scene Tree). The horizontal axis shows the frames of the animation (the "time" of the curves is measured in frames). The vertical line in the accent color of the theme (blue in the Dark theme) is the current frame: drag it with the left mouse button to move through the animation, and the viewport shows that frame. While dragging, the frame number is shown next to the line; it can be a fraction of a frame unless you hold Shift. If the <a href="#time-warp-node">Time Warp</a> node changes the timing, a red line shows the warped frame that is actually rendered. The transparent red band around the warped frame is the key band: editing an animated value in the Properties window or with a gizmo moves the keys inside it, or inserts a new key there if there is none (its width is the <strong>Key Band</strong> option). The keys inside the band are drawn larger, in the accent color. The curve of the Time Warp node itself is edited at the current frame, not at the warped one: its key band is the transparent band in the accent color around the current frame. Without a time warp the two bands lie on top of each other.</p>
 <p><strong>Navigation:</strong></p>
 <table>
 <thead>
@@ -557,7 +568,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">Right-click</td>
-<td style="text-align: left;">Context menu: <em>Reset View</em> fits the view to the selected curves.</td>
+<td style="text-align: left;">Context menu: <em>Reset View</em> fits the view to the selected curves, <em>Merge Selected Keys</em> is described below.</td>
 </tr>
 </tbody>
 </table>
@@ -591,6 +602,10 @@
 <td style="text-align: left;">Adds a new key.</td>
 </tr>
 <tr>
+<td style="text-align: right;">Left double-click on an empty area</td>
+<td style="text-align: left;">Adds a new key at that point to every curve shown.</td>
+</tr>
+<tr>
 <td style="text-align: right;">Left drag on the current frame line</td>
 <td style="text-align: left;">Changes the current frame. With Shift, it snaps to the grid.</td>
 </tr>
@@ -609,6 +624,7 @@
 </tbody>
 </table>
 <p>The grid spacing depends on the zoom: zoom in for finer snapping steps.</p>
+<p><strong>Merge Selected Keys</strong> (right-click menu) replaces the selected keys of each curve with one key that has their average value and tangent. All the merged keys get the average time of the selected keys.</p>
 <p><strong>Playback bar</strong> (at the bottom):</p>
 <ul>
 <li><strong>Play/Pause (Space):</strong> plays the animation in the viewport. The Left and Right arrow keys step one frame, Home and End jump to the first and last frame.</li>
@@ -632,6 +648,7 @@
 <ul>
 <li><strong>Clear Keys:</strong> removes all keys; the value at the current time becomes the static value.</li>
 <li><strong>Init Keys [0,1]:</strong> replaces the keys with two keys at the start and the end of the animation, both with the value at the current time.</li>
+<li><strong>Insert Keys:</strong> inserts a key at the current time into every selected curve, keeping the shape of the curve.</li>
 <li><strong>Smooth Tangents:</strong> recomputes the tangents for a smooth motion.</li>
 <li><strong>Make Seamless (0..1):</strong> matches the end of the animation to its start, for a seamless loop.</li>
 <li><strong>Set Interpolation Method:</strong> Linear, Hermite or Spline interpolation between the keys.</li>
@@ -732,7 +749,7 @@
 </tbody>
 </table>
 <h3 id="chromatic-aberration">Chromatic Aberration</h3>
-<p>A real lens bends the different wavelengths (colors) of light slightly differently. Kaleo2 simulates this with a spectral camera.</p>
+<p>A real lens bends the different wavelengths (colors) of light slightly differently. Kaleid8 simulates this with a spectral camera.</p>
 <ul>
 <li><strong>Spectrum Spread:</strong> how much the rainbow colors blend into each other. 0: vivid rainbow colors but more noise. 1: no colors, only a soft blur, with less noise. It has a visible effect only if CA Depth or CA Radius is not 0.</li>
 <li><strong>CA Depth:</strong> how much the focal plane shifts with the wavelength. Higher values give more colorful blur in the out-of-focus areas (with DOF).</li>
@@ -895,7 +912,7 @@
 <section>
 <h2 id="fractal-geometry-node">Fractal Geometry Node</h2>
 <p><img alt="Fractal Geometry" src="./images/node_geometry.png" /></p>
-<p>The shape of the kaleidoscopic IFS fractal. The node itself has two settings, its children (the bones) hold the transforms. See <a href="#how-a-kaleo-fractal-is-built">How a Kaleo Fractal Is Built</a> for how they work together.</p>
+<p>The shape of the kaleidoscopic IFS fractal. The node itself has two settings, its children (the bones) hold the transforms. See <a href="#how-the-fractal-is-built">How the Fractal Is Built</a> for how they work together.</p>
 <p><strong>Iterative Scale:</strong> the scale factor applied in every iteration, after the folds. It must be greater than 1. Its effect is a bit like an erode/dilate filter in image editing: higher values eat the surface away into thinner, sparser structures with more holes, lower values fill it up into solid masses. The most interesting forms are usually in a narrow band between the two, so change it in small steps. Values between about 1.2 and 3.0 work best. It also changes the size of the whole fractal.</p>
 <p><strong>Fold Plane Count:</strong> how many fold (mirror) planes are applied in every iteration (2–7). Only the first N Fold Plane nodes are used; the others are greyed out in the Scene Tree. More planes give a more complex symmetry. Changing it recompiles the shaders.</p>
 <p>The node menu of Fractal Geometry has the <strong>Merge All Transforms</strong> and <strong>Bake All Transforms To Planes</strong> commands, see <a href="#scene-tree-window">Scene Tree Window</a>.</p>
@@ -997,7 +1014,7 @@
 <h2 id="time-warp-node">Time Warp Node</h2>
 <p><img alt="Time Warp" src="./images/node_time_warp.png" /></p>
 <p>Changes the speed of the animation set on the Timeline.</p>
-<p><strong>Warp:</strong> maps the time of the Timeline (horizontal axis) to the time of the animation (vertical axis). A diagonal line is the normal speed. Flatter parts slow the animation down, steeper parts speed it up. Select the Warp curve and edit it on the Timeline.</p>
+<p><strong>Warp:</strong> maps the time of the Timeline (horizontal axis) to the time of the animation (vertical axis). A diagonal line is the normal speed. Flatter parts slow the animation down, steeper parts speed it up. Select the Warp curve and edit it on the Timeline. <strong>Reset Time Warp</strong> restores the normal speed.</p>
 </section>
 </div>
 </main>
