@@ -98838,7 +98838,7 @@ const LADDERS = {
 // did), 0.8x of the recommended framebuffer in a standalone headset's session. The stochastic
 // renderer keeps full resolution there: its image is already softer than sorted's
 const PERFORMANCE_SCALE = 0.5;
-const PERFORMANCE_XR_SCALE = 0.8;
+const PERFORMANCE_XR_SCALE = 0.6;
 // The memory model, from the device runs (docs/device-benchmarks-2026-10-14.md, Memory): the
 // same on every gpu within 5-15 %. Per million of budget, with the scene's own data: the sorted
 // renderer's work buffer, projector cache and sort; the stochastic renderer's cache and ordered
